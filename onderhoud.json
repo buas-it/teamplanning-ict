@@ -1,6 +1,6 @@
 {
  "v": 1,
- "t": "2026-11-29T13:21:06.000Z",
+ "t": "2026-11-29T14:53:43.000Z",
  "droog": false,
  "acties": [],
  "problemen": [],
@@ -32,7 +32,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 218 ms (langzaamst 746 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 186 ms (langzaamst 635 ms, 27 verzoeken); schrijven: geen verzoeken"
   },
   {
    "id": "token",
@@ -221,7 +221,7 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "2 regels, allemaal leesbaar"
+   "t": "3 regels, allemaal leesbaar"
   }
  ],
  "weken": 48,
