@@ -1,8 +1,13 @@
 {
  "v": 1,
- "t": "2026-11-29T21:27:48.000Z",
+ "t": "2026-11-30T02:57:19.000Z",
  "droog": false,
- "acties": [],
+ "acties": [
+  "backup vooraf: 2026-11-30_03-57",
+  "1 week ouder dan 14 dagen verwijderd (2026-W46)",
+  "backup achteraf: 2026-11-30_03-58",
+  "1 dagbestand van het logboek ouder dan 14 dagen verwijderd (2026-11-15)"
+ ],
  "problemen": [],
  "meldingen": [],
  "checks": [
@@ -32,7 +37,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 421 ms (langzaamst 1010 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 242 ms (langzaamst 751 ms, 28 verzoeken); schrijven gemiddeld 994 ms (langzaamst 1134 ms, 4 verzoeken)"
   },
   {
    "id": "token",
@@ -53,14 +58,14 @@
    "groep": 1,
    "naam": "Controlegetal",
    "s": "ok",
-   "t": "klopt (opslag 51 door Bram)"
+   "t": "klopt (opslag 52 door Server (onderhoud))"
   },
   {
    "id": "weken",
    "groep": 1,
    "naam": "Aantal weken in de planning",
    "s": "ok",
-   "t": "48 weken, 2026-W46 t/m 2027-W52"
+   "t": "47 weken, 2026-W47 t/m 2027-W52"
   },
   {
    "id": "namen",
@@ -109,7 +114,7 @@
    "groep": 1,
    "naam": "Roosters ouder dan 14 dagen",
    "s": "ok",
-   "t": "geen weken ouder dan 14 dagen (de oudste is 2026-W46)"
+   "t": "geen weken ouder dan 14 dagen (de oudste is 2026-W47)"
   },
   {
    "id": "verplicht",
@@ -123,7 +128,7 @@
    "groep": 1,
    "naam": "Grootte van de planning",
    "s": "ok",
-   "t": "49 KB van maximaal 1000 KB"
+   "t": "53 KB van maximaal 1000 KB"
   },
   {
    "id": "groups",
@@ -165,14 +170,14 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; niets te doen"
+   "t": "de server draait; deze ronde: 4 acties"
   },
   {
    "id": "backups",
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "17 backups, de nieuwste van 2026-11-28 14:02"
+   "t": "19 backups, de nieuwste van 2026-11-30 03:58"
   },
   {
    "id": "backup_actueel",
@@ -221,13 +226,13 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "3 regels, allemaal leesbaar"
+   "t": "nog geen regels vandaag"
   }
  ],
- "weken": 48,
+ "weken": 47,
  "team": 10,
- "state_sha": "0e2a02d50cd68616d72ee7cc501b57b49a7b9b56",
- "stempel_n": 51,
+ "state_sha": "86ed515713e879b773f223c59097ca591a8389c5",
+ "stempel_n": 52,
  "stempel_bev": 0,
  "audit_commit": "c8d4648459f85606de4a5dd4f4b3ea45f07075cb"
 }
