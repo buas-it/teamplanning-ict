@@ -1,6 +1,6 @@
 {
  "v": 1,
- "t": "2026-12-01T11:33:23.000Z",
+ "t": "2026-12-01T11:34:00.000Z",
  "droog": false,
  "acties": [],
  "problemen": [],
@@ -32,7 +32,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 434 ms (langzaamst 974 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 228 ms (langzaamst 461 ms, 27 verzoeken); schrijven: geen verzoeken"
   },
   {
    "id": "token",
@@ -137,14 +137,14 @@
    "groep": 2,
    "naam": "Accounts",
    "s": "ok",
-   "t": "7 accounts: 6 van de 10 teamleden hebben een eigen wachtwoord, plus het Monitor-account"
+   "t": "8 accounts: 7 van de 10 teamleden hebben een eigen wachtwoord, plus het Monitor-account"
   },
   {
    "id": "wachtwoorden",
    "groep": 2,
    "naam": "Eigen wachtwoorden",
    "s": "ok",
-   "t": "nog het startwachtwoord (dat is goed; wie het wil, kiest zelf een eigen wachtwoord): Wim, Wouter, Annies, Ted"
+   "t": "nog het startwachtwoord (dat is goed; wie het wil, kiest zelf een eigen wachtwoord): Wim, Annies, Ted"
   },
   {
    "id": "instellingen",
@@ -221,7 +221,7 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "5 regels, allemaal leesbaar"
+   "t": "7 regels, allemaal leesbaar"
   }
  ],
  "weken": 47,
