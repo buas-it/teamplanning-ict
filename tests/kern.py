@@ -11,7 +11,7 @@ PAGE = "https://buas-it.github.io/teamplanning-ict/"; API = re.compile(r"^https:
 TEAM = ["Wim", "Wouter", "Annies", "Bas", "Bram", "Marco", "Hans", "Sercan", "Ted", "Sam"]; DG = ["MA", "DI", "WO", "DO", "VR"]
 CORS = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,PUT,POST,DELETE,PATCH,HEAD,OPTIONS"}
 class Repo:
-    def __init__(self): self.f = {}; self.puts = []; self.hook = None; self.tamper = None; self.na_put = False; self.msgs = []; self.dispatches = []; self.dispatch_status = 204; self.klok_extra = 0; self.klok_stuk = False; self.klok_fake = None; self.klok_real0 = 0
+    def __init__(self): self.f = {}; self.puts = []; self.hook = None; self.tamper = None; self.na_put = False; self.msgs = []; self.dispatches = []; self.dispatch_status = 204; self.klok_extra = 0; self.klok_stuk = False; self.klok_fake = None; self.klok_real0 = 0; self.klok_serie = None; self.klok_n = 0
     def sha(self, p): return hashlib.sha1(self.f[p].encode()).hexdigest()
 def handler_voor(R):
     def h(route, request):
@@ -21,7 +21,11 @@ def handler_voor(R):
         if u.startswith(PAGE + "index.html?klok="):   # de servertijd van GitHub Pages: gelijk aan de nagebootste klok van het apparaat plus R.klok_extra seconden
             if R.klok_stuk: return route.fulfill(status=404, body="")
             nu_s = (R.klok_fake + (time.time() - R.klok_real0) if R.klok_fake is not None else time.time()) + R.klok_extra
-            return route.fulfill(status=200, headers={"Date": __import__("email.utils").utils.formatdate(int(nu_s), usegmt=True)}, body="")
+            kop = {}
+            if R.klok_serie:   # per aanvraag (age, verschuiving van de Date-kop in seconden): een antwoord uit de cache van GitHub heeft een Age-kop
+                age, dd = R.klok_serie[min(R.klok_n, len(R.klok_serie) - 1)]; R.klok_n += 1; nu_s += dd; kop["Age"] = str(age); age == 0 and time.sleep(0.15)   # een rechtstreeks antwoord duurt hier langer dan een kopie uit de cache: zo kiest de pagina alleen op Age, niet op toeval
+            kop["Date"] = __import__("email.utils").utils.formatdate(int(nu_s), usegmt=True)
+            return route.fulfill(status=200, headers=kop, body="")
         if u == "https://api.github.com/repos/buas-it/teamplanning-ict/dispatches" and m == "POST":   # een melding aan de server (logboek)
             if R.dispatch_status == 204: R.dispatches.append(request.post_data_json)
             return route.fulfill(status=R.dispatch_status, headers=CORS, content_type="application/json", body="" if R.dispatch_status == 204 else "{}")
@@ -170,15 +174,16 @@ with sync_playwright() as pw:
     check("K21 een lange wachtrij gaat in aanvragen van hooguit 20 regels, in volgorde: 45 regels worden 20, 20 en 5", groottes == [20, 20, 5] and p.evaluate("auditQueue.length") == 0 and not fouten, json.dumps([groottes, p.evaluate("auditQueue.length"), fouten[:1]])); b.close()
 with sync_playwright() as pw:
     # K22 de tijd van de server linksboven, in Nederlandse tijd
-    JS_KLOK = "(() => { const c = document.getElementById('srv-clock'), b = document.getElementById('who-btn'), h = document.querySelector('.header h1'), r = c.getBoundingClientRect(), br = b.getBoundingClientRect(); return { t: c.textContent, fs: getComputedStyle(c).fontSize, bfs: getComputedStyle(b).fontSize, kl: getComputedStyle(c).color, hk: getComputedStyle(h).color, l: r.left, tp: r.top, cy: r.top + r.height / 2, by: br.top + br.height / 2, title: c.title, op: c.style.opacity }; })()"
+    JS_KLOK = "(() => { const c = document.getElementById('srv-clock'), b = document.getElementById('who-btn'), sv = c.querySelector('svg.sc-led'), tj = c.querySelector('.sc-tijd'), r = c.getBoundingClientRect(), br = b.getBoundingClientRect(), aan = [...c.querySelectorAll('polygon.sg')].filter(e => e.getAttribute('data-aan') === '1'), uit = [...c.querySelectorAll('polygon.sg')].filter(e => e.getAttribute('data-aan') !== '1'); return { t: tj ? tj.textContent : null, svgh: sv ? Math.round(sv.getBoundingClientRect().height) : 0, bfs: getComputedStyle(b).fontSize, bg: getComputedStyle(c).backgroundColor, vul: aan[0] ? getComputedStyle(aan[0]).fill : null, aanzichtbaar: aan.length > 0 && aan.every(e => getComputedStyle(e).visibility === 'visible'), uitverborgen: uit.length > 0 && uit.every(e => getComputedStyle(e).visibility === 'hidden'), aantal: aan.length, l: r.left, tp: r.top, cy: r.top + r.height / 2, by: br.top + br.height / 2, title: c.title, op: c.style.opacity }; })()"
     INLOG = "document.documentElement.classList.remove('tp-gated'); currentIdentity = makeIdentity('Hans', 'MacBook', ''); showLockIndicator();"
-    R = nieuw(planning()); b, p, fouten = open_pagina(pw, R, klok_extra=3600); p.evaluate(INLOG); p.wait_for_timeout(600); i1 = p.evaluate(JS_KLOK); p.wait_for_timeout(2300); t2 = p.evaluate("document.getElementById('srv-clock').textContent")
-    check("K22 linksboven staat een klok die doorloopt: twee keer zo groot als 'Ingelogd als' (24 px tegenover 12 px), in dezelfde kleur als de titel (wit), linksboven in beeld, en hij verspringt elke seconde", re.match(r"^\d\d:\d\d:\d\d$", i1["t"]) and i1["fs"] == "24px" and i1["bfs"] == "12px" and i1["kl"] == i1["hk"] and i1["l"] < 40 and i1["tp"] < 40 and t2 != i1["t"], json.dumps([i1, t2])[:400])
+    R = nieuw(planning()); b, p, fouten = open_pagina(pw, R, klok_extra=3600); p.evaluate(INLOG); p.wait_for_timeout(600); i1 = p.evaluate(JS_KLOK); p.wait_for_timeout(2300); t2 = p.evaluate("document.querySelector('#srv-clock .sc-tijd').textContent")
+    SEGN = {"0": 6, "1": 2, "2": 5, "3": 5, "4": 4, "5": 5, "6": 6, "7": 3, "8": 7, "9": 6}
+    check("K22 linksboven staat een LED-klok die doorloopt (witte zeven-segmenten-cijfers op een zwart vlak, 44 px hoog), linksboven in beeld, met precies de segmenten aan die bij de tijd horen (de uit-segmenten zijn onzichtbaar), en hij verspringt elke seconde", re.match(r"^\d\d:\d\d:\d\d$", i1["t"]) and i1["svgh"] == 44 and i1["bfs"] == "12px" and i1["bg"] == "rgb(0, 0, 0)" and i1["vul"] == "rgb(255, 255, 255)" and i1["aanzichtbaar"] and i1["uitverborgen"] and i1["aantal"] == sum(SEGN[c] for c in i1["t"] if c.isdigit()) and i1["l"] < 40 and i1["tp"] < 40 and t2 != i1["t"], json.dumps([i1, t2])[:500])
     check("K22b de klok toont de tijd van de SERVER in Nederlandse tijd: loopt de server 1 uur voor op het apparaat (apparaat 09:30 UTC, server 10:30 UTC) dan staat er 12:3x (zomertijd, UTC+2) en niet de tijd van het apparaat; de uitleg (bij het aanwijzen) noemt de bron, de nauwkeurigheid, het verschil met het apparaat en de datum", i1["t"].startswith("12:3") and "Tijd van de server (GitHub)" in i1["title"] and "ongeveer 1 s nauwkeurig" in i1["title"] and "Dit apparaat loopt 1 u achter" in i1["title"] and "maandag 19 oktober 2026" in i1["title"] and i1["op"] == "", json.dumps(i1)[:400]); b.close()
     R = nieuw(planning()); b, p, fouten = open_pagina(pw, R, klok_stuk=True); p.evaluate(INLOG); p.wait_for_timeout(600); i3 = p.evaluate(JS_KLOK)
     check("K22c kan de tijd van de server niet worden gemeten, dan toont de klok de tijd van het apparaat (in Nederlandse tijd), gedempt, met de uitleg dat de servertijd niet beschikbaar is", i3["t"].startswith("11:3") and i3["op"] == "0.45" and "niet beschikbaar" in i3["title"], json.dumps(i3)[:300]); b.close()
     R = nieuw(planning()); b, p, fouten = open_pagina(pw, R, klok_extra=0, breedte=390); p.evaluate(INLOG); p.wait_for_timeout(600); i4 = p.evaluate(JS_KLOK)
-    check("K22d op een smal scherm (telefoon) staat de klok links op dezelfde hoogte als 'Ingelogd als' (hooguit 3 pixels verschil in het midden) en blijft links in beeld", abs(i4["cy"] - i4["by"]) <= 3 and i4["l"] < 40 and i4["fs"] == "12px" and not fouten, json.dumps([i4, fouten[:1]])[:300]); b.close()
+    check("K22d op een smal scherm (telefoon) staat de klok links op dezelfde hoogte als 'Ingelogd als' (hooguit 3 pixels verschil in het midden) en blijft links in beeld", abs(i4["cy"] - i4["by"]) <= 3 and i4["l"] < 40 and i4["svgh"] == 16 and not fouten, json.dumps([i4, fouten[:1]])[:300]); b.close()
 with sync_playwright() as pw:
     # K23-K28 de tijd van de server is bepalend: vandaag, de week, tijdstempels en de weergave in Nederlandse tijd
     UTC = dt.timezone.utc; WK = "document.querySelector('.day-hd.today-col .day-hd-name') ? document.querySelector('.day-hd.today-col .day-hd-name').textContent + ' ' + document.querySelector('.day-hd.today-col .day-hd-date').textContent : null"
@@ -459,11 +464,29 @@ with sync_playwright() as pw:
     R.f["backups/2026-10-19_11-10.json"] = "{}"   # 11:10 Nederlandse tijd = 09:10 UTC: na de opslag van 09:00
     p.evaluate("backupLijstAt = 0"); p.evaluate("async () => { await syncNu(); }"); p.wait_for_timeout(1500); e2 = p.evaluate(IND)
     check("K38e een backup die achterloopt (oranje) wordt groen zodra de server een nieuwere maakt: de minuut-sync haalt de lijst dan opnieuw op", e1["kleur"] == ORANJE and e2["kleur"] == GROEN and e2["label"] == "19-10 11:10", json.dumps([e1, e2])); b.close()
-    # K39 de klok linksboven is twee keer zo groot op het hoofdscherm (24 px i.p.v. 12 px) en blijft klein op een smal scherm, waar hij anders over de titel loopt
-    KLOK = "(() => { const c = document.getElementById('srv-clock'), r = c.getBoundingClientRect(), t = document.querySelector('.header h1'), tr = document.createRange(); tr.selectNodeContents(t); const tt = tr.getBoundingClientRect(); return { pt: parseFloat(getComputedStyle(c).fontSize), vet: parseInt(getComputedStyle(c).fontWeight) >= 700, breedte: Math.round(r.width), overlap: !(r.right <= tt.left || r.left >= tt.right || r.bottom <= tt.top || r.top >= tt.bottom) }; })()"
+    # K41 de klok rekent een antwoord uit de cache van GitHub (Age-kop) niet dubbel: Hans zag een klok die 3,5 minuut voorliep terwijl zijn apparaat klopte
+    JSK = "(() => { const c = document.getElementById('srv-clock'), t = c.querySelector('.sc-tijd').textContent.split(':').map(Number); return { sec: t[0] * 3600 + t[1] * 60 + t[2], off: SRV_OFFSET, op: c.style.opacity }; })()"
+    def klokgevallen(serie, extra, wacht=900):
+        R = nieuw(planning()); R.klok_serie = serie; b, p, fouten = open_pagina(pw, R, klok_extra=extra); p.evaluate(INLOG); p.wait_for_timeout(wacht); r = p.evaluate(JSK); b.close(); return r
+    # apparaat 09:30 UTC = 11:30 NL (zomertijd); de juiste servertijd is dus 11:30:xx wanneer apparaat en server gelijk lopen
+    g1 = klokgevallen([(204, 0)] * 5, 0)       # alle antwoorden uit de cache met Age 204, Date is al ververst (Age telt dan dubbel): geen verschil met het apparaat
+    g2 = klokgevallen([(300, -300)] * 5, 0)    # alle antwoorden uit de cache, Date is de oorspronkelijke tijd (300 s oud): Date + Age klopt, geen verschil
+    g3 = klokgevallen([(300, -300), (300, -300), (300, -300), (300, -300), (0, 0)], 3600)   # eerst oude kopieën, daarna rechtstreeks van de server; de server loopt een uur voor: dat moet de klok tonen
+    check("K41 een antwoord van GitHub uit de cache (Age-kop) maakt de klok niet 3,5 minuut te laat of te vroeg: met Age 204 op een verse Date, of Age 300 op een oude Date, loopt de klok gelijk met het apparaat dat klopt; en bij een mengeling telt het rechtstreekse antwoord (Age 0), zodat een uur voorsprong van de server wel wordt getoond", abs(g1["off"]) < 3000 and abs(g2["off"]) < 3000 and abs(g3["off"] - 3600000) < 3000 and g1["op"] == "" and g3["sec"] // 3600 == 12, json.dumps([g1, g2, g3]))
+    # K39 de LED-klok linksboven is groot op het hoofdscherm en wordt kleiner op een smal scherm, waar hij anders over de titel loopt; hij raakt de titel nergens
+    KLOK = "(() => { const c = document.getElementById('srv-clock'), r = c.getBoundingClientRect(), sv = c.querySelector('svg.sc-led').getBoundingClientRect(), t = document.querySelector('.header h1'), tr = document.createRange(); tr.selectNodeContents(t); const tt = tr.getBoundingClientRect(); return { h: Math.round(sv.height), vlak: Math.round(r.height), breedte: Math.round(r.width), overlap: !(r.right <= tt.left || r.left >= tt.right || r.bottom <= tt.top || r.top >= tt.bottom), binnen: r.left >= 0 && r.right <= innerWidth }; })()"
     uit = {}
     for naam, w in [("breed", 1920), ("laptop", 1280), ("tablet", 820), ("telefoon", 390)]:
         R = nieuw(planning()); b, p, fouten = open_pagina(pw, R, breedte=w)
         p.evaluate(ADMIN + " document.documentElement.classList.remove('tp-gated'); document.querySelectorAll('[data-gate]').forEach(e => e.remove());"); p.wait_for_timeout(600); uit[naam] = p.evaluate(KLOK); b.close()
-    check("K39 de klok is vet en 24 px groot (twee keer zo groot als de 12 px van de rest) op breed scherm, laptop en tablet zonder de titel te raken; op een telefoon blijft hij 12 px zodat hij niet over de titel loopt", all(uit[n]["pt"] == 24 and not uit[n]["overlap"] for n in ("breed", "laptop", "tablet")) and uit["telefoon"]["pt"] == 12 and not uit["telefoon"]["overlap"] and all(u["vet"] for u in uit.values()), json.dumps(uit))
+    check("K39 de LED-klok is 44 px hoog op breed scherm en laptop, 32 px op een tablet en 16 px op een telefoon, blijft in beeld en raakt de titel nergens", uit["breed"]["h"] == 44 and uit["laptop"]["h"] == 44 and uit["tablet"]["h"] == 32 and uit["telefoon"]["h"] == 16 and all(u["binnen"] and not u["overlap"] for u in uit.values()), json.dumps(uit))
+    # K40 elk cijfer 0-9 toont de juiste zeven segmenten, op elke plek van de tijd, en de twee dubbele punten staan er altijd
+    STD = {"0": "abcdef", "1": "bc", "2": "abdeg", "3": "abcdg", "4": "bcfg", "5": "acdfg", "6": "acdefg", "7": "abc", "8": "abcdefg", "9": "abcdfg"}
+    R = nieuw(planning()); b, p, fouten = open_pagina(pw, R); p.evaluate(INLOG); p.wait_for_timeout(600); goed = True; fout = []
+    for tijd in ["01:23:45", "67:89:01", "98:76:54", "23:59:59", "00:00:00", "18:29:52"]:
+        r = p.evaluate("(t) => { const el = document.getElementById('srv-clock'); srvLedZet(el, t); return el._led.map(s => Object.keys(s).filter(k => s[k].getAttribute('data-aan') === '1').sort().join('')); }", tijd)
+        verwacht = [("".join(sorted(STD[c]))) for c in tijd if c.isdigit()]
+        if r != verwacht: goed = False; fout.append([tijd, r, verwacht])
+    dp = p.evaluate("[...document.querySelectorAll('#srv-clock rect.dp')].map(e => getComputedStyle(e).visibility + '/' + getComputedStyle(e).fill)")
+    check("K40 elk cijfer 0 t/m 9 laat op elke plek van de tijd precies de goede segmenten branden (zoals een echte zeven-segmenten-display), en de twee dubbele punten staan er altijd, wit", goed and dp == ["visible/rgb(255, 255, 255)"] * 4 and not fouten, json.dumps([fout[:2], dp, fouten[:1]])[:500]); b.close()
 print(f"\nklaar: {sum(1 for r in UIT if r.startswith('PASS'))} geslaagd, {sum(1 for r in UIT if r.startswith('FAIL'))} gefaald")
