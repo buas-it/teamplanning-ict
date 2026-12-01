@@ -1,12 +1,12 @@
 {
  "v": 1,
- "t": "2026-12-01T11:39:19.000Z",
+ "t": "2026-12-01T11:39:43.000Z",
  "droog": false,
- "acties": [],
- "problemen": [],
- "meldingen": [
-  "de planning is tijdens het wachten gewijzigd: de volgende ronde maakt de backup"
+ "acties": [
+  "backup bijgemaakt: 2026-12-01_12-39"
  ],
+ "problemen": [],
+ "meldingen": [],
  "checks": [
   {
    "id": "github",
@@ -34,7 +34,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 346 ms (langzaamst 722 ms, 32 verzoeken); schrijven gemiddeld 1162 ms (langzaamst 1162 ms, 1 verzoek)"
+   "t": "lezen gemiddeld 222 ms (langzaamst 440 ms, 36 verzoeken); schrijven gemiddeld 1110 ms (langzaamst 1218 ms, 2 verzoeken)"
   },
   {
    "id": "token",
@@ -167,21 +167,21 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; niets te doen"
+   "t": "de server draait; deze ronde: 1 actie"
   },
   {
    "id": "backups",
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "17 backups, de nieuwste van 2026-11-30 10:03"
+   "t": "18 backups, de nieuwste van 2026-12-01 12:39"
   },
   {
    "id": "backup_actueel",
    "groep": 3,
    "naam": "Laatste backup bevat de laatste opslag",
-   "s": "let",
-   "t": "de planning is gewijzigd sinds de nieuwste backup"
+   "s": "ok",
+   "t": "gelijk aan de huidige planning"
   },
   {
    "id": "backup_geldig",
@@ -223,13 +223,13 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "10 regels, allemaal leesbaar"
+   "t": "11 regels, allemaal leesbaar"
   }
  ],
  "weken": 47,
  "team": 10,
- "state_sha": "ecdec231de4cbb14cabae9fe4dcc92cbb897c66c",
- "stempel_n": 57,
+ "state_sha": "94d12b0dfb9f6ba6b5ace2a3f8b26d00a94ed21d",
+ "stempel_n": 58,
  "stempel_bev": 0,
- "audit_commit": "e39300dac3616baffcd49d2b0a2d3cc5d0c4c5e8"
+ "audit_commit": "8f3659e460d573d2c00620c8e04d68a8142fdf70"
 }
