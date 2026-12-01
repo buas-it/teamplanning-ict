@@ -1,9 +1,9 @@
 {
  "v": 1,
- "t": "2026-12-01T15:51:51.000Z",
+ "t": "2026-12-01T16:04:28.000Z",
  "droog": false,
  "acties": [
-  "branch 'tests' gelijkgezet aan main: index.html"
+  "backup bijgemaakt: 2026-12-01_17-04"
  ],
  "problemen": [],
  "meldingen": [],
@@ -27,14 +27,14 @@
    "groep": 0,
    "naam": "Testbranch gelijk aan main",
    "s": "ok",
-   "t": "in de branch 'tests' wijkten af van main: index.html; de server heeft ze gelijkgezet"
+   "t": "index.html, onderhoud.py, logboek.py in de branch 'tests' zijn precies gelijk aan main"
   },
   {
    "id": "ghtijd_server",
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 1123 ms (langzaamst 2021 ms, 27 verzoeken); schrijven gemiddeld 1837 ms (langzaamst 1837 ms, 1 verzoek)"
+   "t": "lezen gemiddeld 608 ms (langzaamst 1375 ms, 38 verzoeken); schrijven gemiddeld 1228 ms (langzaamst 1259 ms, 2 verzoeken)"
   },
   {
    "id": "token",
@@ -55,7 +55,7 @@
    "groep": 1,
    "naam": "Controlegetal",
    "s": "ok",
-   "t": "klopt (opslag 60 door Sam)"
+   "t": "klopt (opslag 62 door Bram)"
   },
   {
    "id": "weken",
@@ -174,7 +174,7 @@
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "19 backups, de nieuwste van 2026-12-01 13:36"
+   "t": "20 backups, de nieuwste van 2026-12-01 17:04"
   },
   {
    "id": "backup_actueel",
@@ -223,13 +223,13 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "32 regels, allemaal leesbaar"
+   "t": "39 regels, allemaal leesbaar"
   }
  ],
  "weken": 47,
  "team": 10,
- "state_sha": "f87013a0c89371de9de3a281454820beb7784530",
- "stempel_n": 60,
+ "state_sha": "0d1075bb3fc493f54a9d2a9fa3e44b140505bc1d",
+ "stempel_n": 62,
  "stempel_bev": 0,
- "audit_commit": "944631c2157cf6c5e9762f78304e9afae42a510a"
+ "audit_commit": "3f69a243a65cd2493c2542a643058820cf20fd5d"
 }
