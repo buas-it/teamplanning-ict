@@ -243,7 +243,7 @@ html.tp-gated body > *:not([data-gate]):not(script):not(style):not(link) { displ
     <span id="health-backup" title="Laatste backup" style="color:rgba(255,255,255,0.2)">⬤ Backup</span>
     <span id="health-audit" title="Audit" style="color:rgba(255,255,255,0.2)">⬤ Audit</span>
     <span id="health-detail" style="color:rgba(255,255,255,0.25);margin-left:4px;">laden...</span>
-    <span id="app-version" title="Versie van de pagina die je nu ziet. Staat hier een oudere versie dan verwacht: ververs met Cmd+Shift+R (Mac) of Ctrl+Shift+R." style="margin-left:auto;color:rgba(255,255,255,0.25);font-size:10px;">versie 1 dec 2026 · 170</span>
+    <span id="app-version" title="Versie van de pagina die je nu ziet. Staat hier een oudere versie dan verwacht: ververs met Cmd+Shift+R (Mac) of Ctrl+Shift+R." style="margin-left:auto;color:rgba(255,255,255,0.25);font-size:10px;">versie 2 dec 2026 · 171</span>
   </div>
   <div class="legend" id="legend" style="visibility:hidden;"><div class="legend-item"><div style="width:26px;height:15px;border-radius:4px;background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.30);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:8px;font-weight:700;color:rgba(255,255,255,0.35)">C</span></div><span class="legend-label">Campus</span></div><div class="legend-item"><div class="legend-dot" style="background:rgba(76,175,80,0.55);box-shadow:0 0 5px rgba(76,175,80,0.4)"></div><span class="legend-label">Thuis</span></div><div class="legend-item"><div class="legend-dot" style="background:rgba(229,57,53,0.55);box-shadow:0 0 5px rgba(229,57,53,0.4)"></div><span class="legend-label">Vrij</span></div><div class="legend-item"><div style="width:26px;height:15px;border-radius:4px;background:rgba(150,150,150,0.18);border:1.5px solid rgba(150,150,150,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:10px;font-weight:700;color:rgba(180,180,180,0.8)">—</span></div><span class="legend-label">Ziek</span></div><div class="legend-item"><div style="width:26px;height:15px;border-radius:4px;background:rgba(120,170,120,0.35);border:1.5px solid rgba(120,170,120,0.5);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:8px;font-weight:700;color:rgba(225,240,225,0.95)">ZT</span></div><span class="legend-label">Ziek thuis</span></div><div class="legend-item"><div class="legend-dot" style="background:rgba(255,213,79,0.75);box-shadow:0 0 5px rgba(255,213,79,0.4)"></div><span class="legend-label">Extern</span></div></div>
 <div class="vjb" id="verjaardag-banner" role="region" aria-label="Verjaardag" style="display:none;">
@@ -3775,6 +3775,11 @@ function verjaardagNaWeekend(md, vandaag){   // is vandaag de eerste werkdag na 
   let w = datumPlus(vorige, 1); for(let i = 0; i < 20 && !isWerkdagDatum(w); i++) w = datumPlus(w, 1);
   return w === vandaag;
 }
+function verjaardagVoorVrij(md, vandaag){   // valt de eerstvolgende verjaardag in het weekend of op een collectieve vrije dag, en is vandaag de laatste werkdag ervoor? Dan: de datum van die verjaardag (anders null); zo ziet het team de boodschap nog voordat iedereen vrij is
+  const b = verjaardagVolgende(md, vandaag); if(isWerkdagDatum(b) || !isWerkdagDatum(vandaag)) return null;
+  let w = datumPlus(b, -1); for(let i = 0; i < 40 && !isWerkdagDatum(w); i++) w = datumPlus(w, -1);
+  return w === vandaag ? b : null;
+}
 function verjaardagDagen(md, vandaag){ return eigenDagenTot(vandaag, verjaardagVolgende(md, vandaag)); }
 function verjaardagLijst(now){   // alle verjaardagen op volgorde van de eerstvolgende: [{naam, md, datum (JJJJ-MM-DD), dagen}]
   const vandaag = eigenDatum(now || nuNL());
@@ -3785,6 +3790,7 @@ function verjaardagWanneer(e, now){   // 'zondag 25 oktober (over 6 dagen)'; een
   const d = datumDeel(e.datum), jaar = (now || nuNL()).getFullYear();
   return NL_DAGEN[d.getDay()] + " " + d.getDate() + " " + NL_MAANDEN[d.getMonth()] + (d.getFullYear() !== jaar ? " " + d.getFullYear() : "") + " (" + (e.dagen === 0 ? "vandaag" : e.dagen === 1 ? "morgen" : "over " + e.dagen + " dagen") + ")";
 }
+function verjaardagWanneerKort(b, n){ const d = datumDeel(b); return NL_DAGEN[d.getDay()] + (n > 2 ? " " + d.getDate() + " " + NL_MAANDEN[d.getMonth()] : ""); }   // 'zondag', of bij meer dan twee dagen vooruit 'maandag 28 december'
 function verjaardagItems(now, verj, mom){   // mom: welke momenten aan staan (voor, op, na); standaard alle drie
   const m = Object.assign({ voor: true, op: true, na: true }, mom || {});   // wat er vandaag voor verjaardagen is: de dag ervoor ('morgen'), de dag zelf (felicitatie), de dag erna ('gisteren') en na een weekendverjaardag de eerste werkdag erna; eerst de felicitatie van vandaag
   const vandaag = eigenDatum(now), jaar = parseInt(vandaag.slice(0, 4)), uit = [], gisteren = datumPlus(vandaag, -1);
@@ -3794,8 +3800,9 @@ function verjaardagItems(now, verj, mom){   // mom: welke momenten aan staan (vo
     else if(m.op && verjaardagNaWeekend(verj[naam], vandaag)){ const v = VERJAARDAG_NAFELICITATIES[(som + jaar) % VERJAARDAG_NAFELICITATIES.length]; uit.push({ n: 0, id: "n:" + naam, t: v.t, emoji: v.emoji, toonNaam: naam }); }   // jarig in het weekend: ook op de eerste werkdag erna
     else if(m.na && verjaardagVorige(verj[naam], vandaag) === gisteren){ const v = VERJAARDAG_GISTEREN[(som + jaar) % VERJAARDAG_GISTEREN.length]; uit.push({ n: 0, id: "g:" + naam, t: v.t, emoji: v.emoji, toonNaam: naam }); }
     else if(n === 1 && m.voor) uit.push({ n, id: "h:" + naam, t: "Morgen is {naam} jarig!", emoji: "🎂", toonNaam: naam });
+    else if(n >= 2 && m.voor){ const b = verjaardagVoorVrij(verj[naam], vandaag); if(b){ uit.push({ n, id: "w:" + naam, t: "{naam} is " + verjaardagWanneerKort(b, n) + " jarig!", emoji: "🎂", toonNaam: naam, wanneer: verjaardagWanneerKort(b, n) }); } }   // jarig in het weekend of op een vrije dag: de boodschap komt op de laatste werkdag ervoor
   });
-  const rang = { f: 0, n: 1, g: 2, h: 3 };
+  const rang = { f: 0, n: 1, g: 2, h: 3, w: 4 };
   return uit.sort((a, b)=>rang[a.id.charAt(0)] - rang[b.id.charAt(0)] || (a.id < b.id ? -1 : 1));
 }
 function complimentVerjaardag(now){   // het volgende verjaardagsbericht, om de beurt als er meerdere zijn (de laatst getoonde wordt bewaard)
@@ -3829,6 +3836,7 @@ function verjaardagBannerTekst(it, wie){   // de tekst voor deze persoon en dit 
   if(soort === "f") return { titel: eigen ? "Je bent vandaag jarig, {naam}!" : "{naam} is vandaag jarig!", sub: eigen ? "Gefeliciteerd! Het hele team wenst je een fantastische dag." : "Van harte gefeliciteerd!", kort: eigen ? "jij bent vandaag jarig" : "{naam} is vandaag jarig" };
   if(soort === "n") return { titel: eigen ? "Alsnog gefeliciteerd, {naam}!" : "{naam} was in het weekend jarig!", sub: eigen ? "Het weekend is voorbij, maar het feest gaat door!" : "Alsnog van harte gefeliciteerd!", kort: eigen ? "jij was in het weekend jarig" : "{naam} was in het weekend jarig" };
   if(soort === "g") return { titel: eigen ? "Gisteren was je verjaardag, {naam}!" : "{naam} was gisteren jarig!", sub: eigen ? "Nog een fijne dag gewenst!" : "Nog van harte gefeliciteerd!", kort: eigen ? "jij was gisteren jarig" : "{naam} was gisteren jarig" };
+  if(soort === "w"){ const w = it.wanneer, hoofd = w.charAt(0).toUpperCase() + w.slice(1); return { titel: eigen ? hoofd + " ben je jarig, {naam}!" : "{naam} is " + w + " jarig!", sub: eigen ? "Alvast gefeliciteerd en een fijne dag gewenst!" : "Wens " + it.toonNaam + " alvast een fijne verjaardag!", kort: eigen ? "jij bent " + w + " jarig" : "{naam} is " + w + " jarig" }; }   // jarig op een vrije dag: vandaag is de laatste werkdag ervoor
   return { titel: eigen ? "Morgen ben je jarig, {naam}!" : "{naam} is morgen jarig!", sub: eigen ? "Wij zijn er klaar voor!" : "Zet de slingers maar klaar!", kort: eigen ? "jij bent morgen jarig" : "{naam} is morgen jarig" };
 }
 function berichtArt(){   // de tekening bij een algemene of persoonlijke boodschap: dezelfde slingers en sterren als bij een verjaardag, met twee tekstballonnen en zachte lichtjes
