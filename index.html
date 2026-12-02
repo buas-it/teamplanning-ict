@@ -243,7 +243,7 @@ html.tp-gated body > *:not([data-gate]):not(script):not(style):not(link) { displ
     <span id="health-backup" title="Laatste backup" style="color:rgba(255,255,255,0.2)">⬤ Backup</span>
     <span id="health-audit" title="Audit" style="color:rgba(255,255,255,0.2)">⬤ Audit</span>
     <span id="health-detail" style="color:rgba(255,255,255,0.25);margin-left:4px;">laden...</span>
-    <span id="app-version" title="Versie van de pagina die je nu ziet. Staat hier een oudere versie dan verwacht: ververs met Cmd+Shift+R (Mac) of Ctrl+Shift+R." style="margin-left:auto;color:rgba(255,255,255,0.25);font-size:10px;">versie 2 dec 2026 · 171</span>
+    <span id="app-version" title="Versie van de pagina die je nu ziet. Staat hier een oudere versie dan verwacht: ververs met Cmd+Shift+R (Mac) of Ctrl+Shift+R." style="margin-left:auto;color:rgba(255,255,255,0.25);font-size:10px;">versie 2 dec 2026 · 172</span>
   </div>
   <div class="legend" id="legend" style="visibility:hidden;"><div class="legend-item"><div style="width:26px;height:15px;border-radius:4px;background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.30);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:8px;font-weight:700;color:rgba(255,255,255,0.35)">C</span></div><span class="legend-label">Campus</span></div><div class="legend-item"><div class="legend-dot" style="background:rgba(76,175,80,0.55);box-shadow:0 0 5px rgba(76,175,80,0.4)"></div><span class="legend-label">Thuis</span></div><div class="legend-item"><div class="legend-dot" style="background:rgba(229,57,53,0.55);box-shadow:0 0 5px rgba(229,57,53,0.4)"></div><span class="legend-label">Vrij</span></div><div class="legend-item"><div style="width:26px;height:15px;border-radius:4px;background:rgba(150,150,150,0.18);border:1.5px solid rgba(150,150,150,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:10px;font-weight:700;color:rgba(180,180,180,0.8)">—</span></div><span class="legend-label">Ziek</span></div><div class="legend-item"><div style="width:26px;height:15px;border-radius:4px;background:rgba(120,170,120,0.35);border:1.5px solid rgba(120,170,120,0.5);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:8px;font-weight:700;color:rgba(225,240,225,0.95)">ZT</span></div><span class="legend-label">Ziek thuis</span></div><div class="legend-item"><div class="legend-dot" style="background:rgba(255,213,79,0.75);box-shadow:0 0 5px rgba(255,213,79,0.4)"></div><span class="legend-label">Extern</span></div></div>
 <div class="vjb" id="verjaardag-banner" role="region" aria-label="Verjaardag" style="display:none;">
@@ -3805,6 +3805,11 @@ function verjaardagItems(now, verj, mom){   // mom: welke momenten aan staan (vo
   const rang = { f: 0, n: 1, g: 2, h: 3, w: 4 };
   return uit.sort((a, b)=>rang[a.id.charAt(0)] - rang[b.id.charAt(0)] || (a.id < b.id ? -1 : 1));
 }
+function verjaardagBoodschapVolgende(now, verj, mom){   // de eerstvolgende dag waarop een verjaardagsboodschap verschijnt (vandaag meegeteld), volgens de ingestelde momenten: {datum, dagen, items} of null; kijkt maximaal een jaar vooruit
+  const vandaag = eigenDatum(now);
+  for(let k = 0; k <= 366; k++){ const datum = datumPlus(vandaag, k), items = verjaardagItems(datumDeel(datum), verj, mom); if(items.length) return { datum, dagen: k, items }; }
+  return null;
+}
 function complimentVerjaardag(now){   // het volgende verjaardagsbericht, om de beurt als er meerdere zijn (de laatst getoonde wordt bewaard)
   const items = verjaardagenNu(now); if(!items.length) return null;
   const sleutel = "tp_cmp_eigen_" + VERJAARDAG_ID; let laatste = null; try{ laatste = localStorage.getItem(sleutel); }catch(x){}
@@ -4415,7 +4420,10 @@ async function showBoodschapModal(){   // Admin ▸ Boodschap: de boodschap voor
   const toonVolgende = ()=>{   // de eerstvolgende verjaardag (bij een gelijke datum allemaal)
     const nu = nuNL(), lijst = verjaardagLijst(nu), eerste = lijst.length ? lijst[0] : null, el = q("#msg-verj-volgende");
     if(!eerste){ el.textContent = ""; return; }
-    el.textContent = "🎂 Eerstvolgende verjaardag: " + lijst.filter(e=>e.datum === eerste.datum).map(e=>e.naam).join(" en ") + " — " + verjaardagWanneer(eerste, nu);
+    const regel1 = "🎂 Eerstvolgende verjaardag: " + lijst.filter(e=>e.datum === eerste.datum).map(e=>e.naam).join(" en ") + " — " + verjaardagWanneer(eerste, nu);
+    let regel2; if(BOODSCHAP.verjaardagen === false) regel2 = "💬 De verjaardagsboodschappen staan uit: er komt geen boodschap.";
+    else { const v = verjaardagBoodschapVolgende(nu, VERJAARDAGEN, BOODSCHAP.verjaardagMomenten); regel2 = v ? "💬 Eerstvolgende verjaardagsboodschap: " + verjaardagWanneer(v, nu) + " — " + v.items.slice(0, 3).map(i=>verjaardagBannerTekst(i, "").kort.replace("{naam}", i.toonNaam)).join(" · ") : "💬 Er staat de komende tijd geen verjaardagsboodschap gepland."; }
+    el.textContent = ""; [regel1, regel2].forEach((t, i)=>{ const d = document.createElement("div"); d.textContent = t; d.dataset.regel = String(i + 1); el.appendChild(d); });
   };
   const toonVerj = ()=>{   // het vinkje voor alle verjaardagsboodschappen: aan is de standaard
     const c = q("#msg-verj"); c.checked = BOODSCHAP.verjaardagen !== false; c.disabled = !mag || !BOODSCHAP.ready || !!c.dataset.bezig;
