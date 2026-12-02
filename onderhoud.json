@@ -1,8 +1,10 @@
 {
  "v": 1,
- "t": "2026-12-02T07:23:40.000Z",
+ "t": "2026-12-02T07:39:18.000Z",
  "droog": false,
- "acties": [],
+ "acties": [
+  "branch 'tests' gelijkgezet aan main: index.html"
+ ],
  "problemen": [],
  "meldingen": [],
  "checks": [
@@ -18,21 +20,21 @@
    "groep": 0,
    "naam": "Uitrol van de pagina (GitHub Pages)",
    "s": "ok",
-   "t": "de site toont dezelfde versie als main (versie 1 dec 2026 · 170)"
+   "t": "de site toont dezelfde versie als main (versie 2 dec 2026 · 171)"
   },
   {
    "id": "testbranch",
    "groep": 0,
    "naam": "Testbranch gelijk aan main",
    "s": "ok",
-   "t": "index.html, onderhoud.py, logboek.py in de branch 'tests' zijn precies gelijk aan main"
+   "t": "in de branch 'tests' wijkten af van main: index.html; de server heeft ze gelijkgezet"
   },
   {
    "id": "ghtijd_server",
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 215 ms (langzaamst 452 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 233 ms (langzaamst 450 ms, 27 verzoeken); schrijven gemiddeld 1431 ms (langzaamst 1431 ms, 1 verzoek)"
   },
   {
    "id": "token",
@@ -165,7 +167,7 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; niets te doen"
+   "t": "de server draait; deze ronde: 1 actie"
   },
   {
    "id": "backups",
