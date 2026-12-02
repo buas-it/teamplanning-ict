@@ -489,6 +489,16 @@ with sync_playwright() as pw:
     p.evaluate("currentIdentity = makeIdentity('Zoe', 'MacBook', ''); verjaardagBanner();"); p.wait_for_timeout(500)
     ban2 = p.evaluate("(() => { const k = document.getElementById('verjaardag-banner'); return { titel: k.querySelector('.vjb-titel').textContent, sub: k.querySelector('.vjb-sub').textContent }; })()")
     check("K42d de banner toont het op vrijdag voor de jarige van zondag: 'Zoe is zondag jarig!' voor de anderen, 'Zondag ben je jarig, Zoe!' voor de jarige zelf", ban and ban["z"] and ban["titel"] == "Zoe is zondag jarig!" and "Zoe" in ban["sub"] and ban2["titel"] == "Zondag ben je jarig, Zoe!", json.dumps([ban, ban2])); b.close()
+    # K43 het Boodschap-scherm toont ook wanneer de eerstvolgende verjaardagsboodschap komt (niet alleen de eerstvolgende verjaardag)
+    def volgende(inst):
+        R = nieuw(planning()); R.f["settings.json"] = json.dumps(dict({"v": 1, "talen": {"Wim": ["nl"]}}, **inst))
+        b, p, fouten = open_pagina(pw, R, klok_extra=0, start=dt.datetime(2026, 12, 2, 10, 0, tzinfo=dt.timezone.utc)); klaar(p)
+        p.evaluate(ADMIN + " showBoodschapModal();"); p.wait_for_timeout(1500)
+        r = p.evaluate("[...document.querySelectorAll('#msg-verj-volgende [data-regel]')].map(e => e.textContent)"); b.close(); return r
+    v1 = volgende({}); v2 = volgende({"verjaardagMomenten": ["op", "na"]}); v3 = volgende({"verjaardagen": False})
+    check("K43a standaard (alle momenten) staat er op 2 december: de eerstvolgende verjaardag (Hans, 28 december) en daaronder de eerstvolgende boodschap: woensdag 23 december, de laatste werkdag voor de kerststop, met 'Hans is maandag 28 december jarig'", len(v1) == 2 and "Hans" in v1[0] and "maandag 28 december" in v1[0] and "woensdag 23 december (over 21 dagen)" in v1[1] and "Hans is maandag 28 december jarig" in v1[1], json.dumps(v1))
+    check("K43b staat 'de dag ervoor' uit, dan komt de boodschap pas op de dag zelf: maandag 28 december (over 26 dagen), 'Hans is vandaag jarig'", len(v2) == 2 and "maandag 28 december (over 26 dagen)" in v2[1] and "Hans is vandaag jarig" in v2[1], json.dumps(v2))
+    check("K43c staan de verjaardagsboodschappen uit, dan staat er dat er geen boodschap komt", len(v3) == 2 and "staan uit" in v3[1] and "geen boodschap" in v3[1], json.dumps(v3))
     # K39 de LED-klok linksboven is groot op het hoofdscherm en wordt kleiner op een smal scherm, waar hij anders over de titel loopt; hij raakt de titel nergens
     KLOK = "(() => { const c = document.getElementById('srv-clock'), r = c.getBoundingClientRect(), sv = c.querySelector('svg.sc-led').getBoundingClientRect(), t = document.querySelector('.header h1'), tr = document.createRange(); tr.selectNodeContents(t); const tt = tr.getBoundingClientRect(); return { h: Math.round(sv.height), vlak: Math.round(r.height), breedte: Math.round(r.width), overlap: !(r.right <= tt.left || r.left >= tt.right || r.bottom <= tt.top || r.top >= tt.bottom), binnen: r.left >= 0 && r.right <= innerWidth }; })()"
     uit = {}
