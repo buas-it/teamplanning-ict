@@ -1,6 +1,6 @@
 {
  "v": 1,
- "t": "2026-12-02T07:39:18.000Z",
+ "t": "2026-12-02T07:58:48.000Z",
  "droog": false,
  "acties": [
   "branch 'tests' gelijkgezet aan main: index.html"
@@ -20,7 +20,7 @@
    "groep": 0,
    "naam": "Uitrol van de pagina (GitHub Pages)",
    "s": "ok",
-   "t": "de site toont dezelfde versie als main (versie 2 dec 2026 · 171)"
+   "t": "de site toont dezelfde versie als main (versie 2 dec 2026 · 172)"
   },
   {
    "id": "testbranch",
@@ -34,7 +34,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 233 ms (langzaamst 450 ms, 27 verzoeken); schrijven gemiddeld 1431 ms (langzaamst 1431 ms, 1 verzoek)"
+   "t": "lezen gemiddeld 225 ms (langzaamst 456 ms, 27 verzoeken); schrijven gemiddeld 1209 ms (langzaamst 1209 ms, 1 verzoek)"
   },
   {
    "id": "token",
@@ -223,7 +223,7 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "6 regels, allemaal leesbaar"
+   "t": "9 regels, allemaal leesbaar"
   }
  ],
  "weken": 47,
