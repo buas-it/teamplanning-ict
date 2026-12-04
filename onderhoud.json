@@ -1,6 +1,6 @@
 {
  "v": 1,
- "t": "2026-12-04T13:42:17.000Z",
+ "t": "2026-12-04T19:27:18.000Z",
  "droog": false,
  "acties": [],
  "problemen": [],
@@ -32,7 +32,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 411 ms (langzaamst 1692 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 214 ms (langzaamst 640 ms, 27 verzoeken); schrijven: geen verzoeken"
   },
   {
    "id": "token",
