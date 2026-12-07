@@ -1,12 +1,12 @@
 {
  "v": 1,
- "t": "2026-12-07T14:09:11.000Z",
+ "t": "2026-12-07T14:39:01.000Z",
  "droog": false,
- "acties": [
-  "backup bijgemaakt: 2026-12-07_15-09"
- ],
+ "acties": [],
  "problemen": [],
- "meldingen": [],
+ "meldingen": [
+  "de planning is tijdens het wachten gewijzigd: de volgende ronde maakt de backup"
+ ],
  "checks": [
   {
    "id": "github",
@@ -34,7 +34,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 222 ms (langzaamst 541 ms, 37 verzoeken); schrijven gemiddeld 1497 ms (langzaamst 1549 ms, 2 verzoeken)"
+   "t": "lezen gemiddeld 350 ms (langzaamst 778 ms, 32 verzoeken); schrijven gemiddeld 1414 ms (langzaamst 1414 ms, 1 verzoek)"
   },
   {
    "id": "token",
@@ -55,7 +55,7 @@
    "groep": 1,
    "naam": "Controlegetal",
    "s": "ok",
-   "t": "klopt (opslag 82 door Monitor)"
+   "t": "klopt (opslag 86 door Ted)"
   },
   {
    "id": "weken",
@@ -139,14 +139,14 @@
    "groep": 2,
    "naam": "Accounts",
    "s": "ok",
-   "t": "8 accounts: 7 van de 10 teamleden hebben een eigen wachtwoord, plus het Monitor-account"
+   "t": "9 accounts: 8 van de 10 teamleden hebben een eigen wachtwoord, plus het Monitor-account"
   },
   {
    "id": "wachtwoorden",
    "groep": 2,
    "naam": "Eigen wachtwoorden",
    "s": "ok",
-   "t": "nog het startwachtwoord (dat is goed; wie het wil, kiest zelf een eigen wachtwoord): Wim, Annies, Ted"
+   "t": "nog het startwachtwoord (dat is goed; wie het wil, kiest zelf een eigen wachtwoord): Wim, Annies"
   },
   {
    "id": "instellingen",
@@ -167,7 +167,7 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; deze ronde: 1 actie"
+   "t": "de server draait; niets te doen"
   },
   {
    "id": "backups",
@@ -180,8 +180,8 @@
    "id": "backup_actueel",
    "groep": 3,
    "naam": "Laatste backup bevat de laatste opslag",
-   "s": "ok",
-   "t": "gelijk aan de huidige planning"
+   "s": "let",
+   "t": "de planning is gewijzigd sinds de nieuwste backup"
   },
   {
    "id": "backup_geldig",
@@ -223,13 +223,13 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "36 regels, allemaal leesbaar"
+   "t": "44 regels, allemaal leesbaar"
   }
  ],
  "weken": 46,
  "team": 10,
- "state_sha": "29e8d5143b3dbc4b6a89d022aa76107683c7c32b",
- "stempel_n": 82,
+ "state_sha": "4784c691d78064c7a1d0ad1ddc2357c4f4fe9196",
+ "stempel_n": 85,
  "stempel_bev": 0,
- "audit_commit": "0ffb5ce9d4975af2b201772a76b4364d9db53356"
+ "audit_commit": "df6b62aa985952aebbe2654b99ac5dc53d00bb4f"
 }
