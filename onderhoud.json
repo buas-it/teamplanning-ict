@@ -1,15 +1,12 @@
 {
  "v": 1,
- "t": "2026-12-07T00:10:58.000Z",
+ "t": "2026-12-07T07:13:56.000Z",
  "droog": false,
- "acties": [
-  "backup vooraf: 2026-12-07_01-10",
-  "1 week ouder dan 14 dagen verwijderd (2026-W47)",
-  "backup achteraf: 2026-12-07_01-11",
-  "1 dagbestand van het logboek ouder dan 14 dagen verwijderd (2026-11-22)"
- ],
+ "acties": [],
  "problemen": [],
- "meldingen": [],
+ "meldingen": [
+  "de planning is tijdens het wachten gewijzigd: de volgende ronde maakt de backup"
+ ],
  "checks": [
   {
    "id": "github",
@@ -37,7 +34,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 222 ms (langzaamst 611 ms, 28 verzoeken); schrijven gemiddeld 1614 ms (langzaamst 2407 ms, 4 verzoeken)"
+   "t": "lezen gemiddeld 220 ms (langzaamst 774 ms, 35 verzoeken); schrijven gemiddeld 1572 ms (langzaamst 1797 ms, 2 verzoeken)"
   },
   {
    "id": "token",
@@ -58,7 +55,7 @@
    "groep": 1,
    "naam": "Controlegetal",
    "s": "ok",
-   "t": "klopt (opslag 64 door Server (onderhoud))"
+   "t": "klopt (opslag 68 door Monitor)"
   },
   {
    "id": "weken",
@@ -128,7 +125,7 @@
    "groep": 1,
    "naam": "Grootte van de planning",
    "s": "ok",
-   "t": "52 KB van maximaal 1000 KB"
+   "t": "47 KB van maximaal 1000 KB"
   },
   {
    "id": "groups",
@@ -170,7 +167,7 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; deze ronde: 4 acties"
+   "t": "de server draait; niets te doen"
   },
   {
    "id": "backups",
@@ -183,8 +180,8 @@
    "id": "backup_actueel",
    "groep": 3,
    "naam": "Laatste backup bevat de laatste opslag",
-   "s": "ok",
-   "t": "gelijk aan de huidige planning"
+   "s": "let",
+   "t": "de planning is gewijzigd sinds de nieuwste backup"
   },
   {
    "id": "backup_geldig",
@@ -226,13 +223,13 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "nog geen regels vandaag"
+   "t": "6 regels, allemaal leesbaar"
   }
  ],
  "weken": 46,
  "team": 10,
- "state_sha": "b6b4c8c16022d449a6e4a1fdf7492a57763497be",
- "stempel_n": 64,
+ "state_sha": "ba30ea661108f6867485a7b2532da5f03760e96c",
+ "stempel_n": 67,
  "stempel_bev": 0,
- "audit_commit": "3bd8563af234770bdc63ae7f710fa55f7e1111fd"
+ "audit_commit": "70354f087e535d36bb6d79a76e5449f6f2f8a994"
 }
