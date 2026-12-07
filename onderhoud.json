@@ -1,9 +1,9 @@
 {
  "v": 1,
- "t": "2026-12-07T09:29:09.000Z",
+ "t": "2026-12-07T10:07:00.000Z",
  "droog": false,
  "acties": [
-  "backup bijgemaakt: 2026-12-07_10-28"
+  "backup bijgemaakt: 2026-12-07_11-06"
  ],
  "problemen": [],
  "meldingen": [],
@@ -34,7 +34,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 241 ms (langzaamst 675 ms, 42 verzoeken); schrijven gemiddeld 1536 ms (langzaamst 1882 ms, 2 verzoeken)"
+   "t": "lezen gemiddeld 357 ms (langzaamst 805 ms, 38 verzoeken); schrijven gemiddeld 2044 ms (langzaamst 2046 ms, 2 verzoeken)"
   },
   {
    "id": "token",
@@ -55,7 +55,7 @@
    "groep": 1,
    "naam": "Controlegetal",
    "s": "ok",
-   "t": "klopt (opslag 76 door Monitor)"
+   "t": "klopt (opslag 79 door Hans)"
   },
   {
    "id": "weken",
@@ -174,7 +174,7 @@
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "19 backups, de nieuwste van 2026-12-07 10:28"
+   "t": "20 backups, de nieuwste van 2026-12-07 11:06"
   },
   {
    "id": "backup_actueel",
@@ -223,13 +223,13 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "23 regels, allemaal leesbaar"
+   "t": "28 regels, allemaal leesbaar"
   }
  ],
  "weken": 46,
  "team": 10,
- "state_sha": "bb7d8418297b174d06c42db9f2dc551301bab138",
- "stempel_n": 76,
+ "state_sha": "588710a2c702b91766b77a6126c2a1f6ebf5198b",
+ "stempel_n": 79,
  "stempel_bev": 0,
- "audit_commit": "d4a6b544a626296639184df8dff16ab15b7b2dd2"
+ "audit_commit": "6ad128aee540dc92912a4151304fce535080bad3"
 }
