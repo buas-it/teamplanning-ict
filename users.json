@@ -48,6 +48,12 @@
    "hash": "ItPiwO9nvrvsVC1c3s/p6NezlTMetDnrlRnjERwr60c=",
    "iter": 210000,
    "set": "2026-12-01T11:34:25.196Z"
+  },
+  "Ted": {
+   "salt": "q9c0BdcDZpj2Le2C0QUmiA==",
+   "hash": "zDNrabm+8vif1sHlvam3ys1MBVq4YCp7b1nPGMGISo8=",
+   "iter": 210000,
+   "set": "2026-12-07T14:33:13.814Z"
   }
  }
 }
