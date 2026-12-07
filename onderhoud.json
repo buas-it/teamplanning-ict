@@ -1,10 +1,8 @@
 {
  "v": 1,
- "t": "2026-12-07T10:07:00.000Z",
+ "t": "2026-12-07T10:07:24.000Z",
  "droog": false,
- "acties": [
-  "backup bijgemaakt: 2026-12-07_11-06"
- ],
+ "acties": [],
  "problemen": [],
  "meldingen": [],
  "checks": [
@@ -34,7 +32,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 357 ms (langzaamst 805 ms, 38 verzoeken); schrijven gemiddeld 2044 ms (langzaamst 2046 ms, 2 verzoeken)"
+   "t": "lezen gemiddeld 247 ms (langzaamst 565 ms, 30 verzoeken); schrijven gemiddeld 1612 ms (langzaamst 1612 ms, 1 verzoek)"
   },
   {
    "id": "token",
@@ -167,7 +165,7 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; deze ronde: 1 actie"
+   "t": "de server draait; niets te doen"
   },
   {
    "id": "backups",
@@ -223,7 +221,7 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "28 regels, allemaal leesbaar"
+   "t": "30 regels, allemaal leesbaar"
   }
  ],
  "weken": 46,
@@ -231,5 +229,5 @@
  "state_sha": "588710a2c702b91766b77a6126c2a1f6ebf5198b",
  "stempel_n": 79,
  "stempel_bev": 0,
- "audit_commit": "6ad128aee540dc92912a4151304fce535080bad3"
+ "audit_commit": "3285be3cf3a16d3561715bcd00495ffc90daa46e"
 }
