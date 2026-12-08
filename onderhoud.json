@@ -1,13 +1,12 @@
 {
  "v": 1,
- "t": "2026-12-08T07:42:45.000Z",
+ "t": "2026-12-08T08:48:10.000Z",
  "droog": false,
- "acties": [
-  "4 backups ouder dan 14 dagen verwijderd (2026-11-23 t/m 2026-11-23)",
-  "1 dagbestand van het logboek ouder dan 14 dagen verwijderd (2026-11-23)"
- ],
+ "acties": [],
  "problemen": [],
- "meldingen": [],
+ "meldingen": [
+  "de planning is tijdens het wachten gewijzigd: de volgende ronde maakt de backup"
+ ],
  "checks": [
   {
    "id": "github",
@@ -35,7 +34,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 208 ms (langzaamst 757 ms, 27 verzoeken); schrijven gemiddeld 1278 ms (langzaamst 1407 ms, 5 verzoeken)"
+   "t": "lezen gemiddeld 242 ms (langzaamst 764 ms, 31 verzoeken); schrijven gemiddeld 1355 ms (langzaamst 1355 ms, 1 verzoek)"
   },
   {
    "id": "token",
@@ -56,7 +55,7 @@
    "groep": 1,
    "naam": "Controlegetal",
    "s": "ok",
-   "t": "klopt (opslag 86 door Ted)"
+   "t": "klopt (opslag 88 door Monitor)"
   },
   {
    "id": "weken",
@@ -168,7 +167,7 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; deze ronde: 2 acties"
+   "t": "de server draait; niets te doen"
   },
   {
    "id": "backups",
@@ -182,7 +181,7 @@
    "groep": 3,
    "naam": "Laatste backup bevat de laatste opslag",
    "s": "ok",
-   "t": "gelijk aan de huidige planning"
+   "t": "loopt iets achter op de laatste opslag (normaal: de server maakt een backup zodra er 5 minuten niets is gewijzigd)"
   },
   {
    "id": "backup_geldig",
@@ -224,13 +223,13 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "nog geen regels vandaag"
+   "t": "3 regels, allemaal leesbaar"
   }
  ],
  "weken": 46,
  "team": 10,
- "state_sha": "96c640a8e5bc66cd30ac1bf921769046e3724e23",
- "stempel_n": 86,
+ "state_sha": "1fe1df5d86840bf5303a132302727a530661e337",
+ "stempel_n": 87,
  "stempel_bev": 0,
- "audit_commit": "73a61f6074dd502975ca4065e30270ea4630bf99"
+ "audit_commit": "61d1236887b72052411b14eff65adde6a5426369"
 }
