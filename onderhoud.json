@@ -1,10 +1,10 @@
 {
  "v": 1,
- "t": "2026-12-12T09:31:04.000Z",
+ "t": "2026-12-13T01:35:01.000Z",
  "droog": false,
  "acties": [
-  "1 backup ouder dan 14 dagen verwijderd (2026-11-27)",
-  "1 dagbestand van het logboek ouder dan 14 dagen verwijderd (2026-11-27)"
+  "1 backup ouder dan 14 dagen verwijderd (2026-11-28)",
+  "1 dagbestand van het logboek ouder dan 14 dagen verwijderd (2026-11-28)"
  ],
  "problemen": [],
  "meldingen": [],
@@ -35,7 +35,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 409 ms (langzaamst 995 ms, 27 verzoeken); schrijven gemiddeld 1166 ms (langzaamst 1171 ms, 2 verzoeken)"
+   "t": "lezen gemiddeld 316 ms (langzaamst 856 ms, 27 verzoeken); schrijven gemiddeld 1258 ms (langzaamst 1286 ms, 2 verzoeken)"
   },
   {
    "id": "token",
@@ -175,7 +175,7 @@
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "21 backups, de nieuwste van 2026-12-10 13:35"
+   "t": "20 backups, de nieuwste van 2026-12-10 13:35"
   },
   {
    "id": "backup_actueel",
