@@ -1,8 +1,13 @@
 {
  "v": 1,
- "t": "2026-12-13T15:02:02.000Z",
+ "t": "2026-12-14T03:45:39.000Z",
  "droog": false,
- "acties": [],
+ "acties": [
+  "backup vooraf: 2026-12-14_04-45",
+  "1 week ouder dan 14 dagen verwijderd (2026-W48)",
+  "backup achteraf: 2026-12-14_04-46",
+  "1 dagbestand van het logboek ouder dan 14 dagen verwijderd (2026-11-29)"
+ ],
  "problemen": [],
  "meldingen": [],
  "checks": [
@@ -32,7 +37,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 313 ms (langzaamst 737 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 301 ms (langzaamst 757 ms, 28 verzoeken); schrijven gemiddeld 1231 ms (langzaamst 1403 ms, 4 verzoeken)"
   },
   {
    "id": "token",
@@ -53,14 +58,14 @@
    "groep": 1,
    "naam": "Controlegetal",
    "s": "ok",
-   "t": "klopt (opslag 96 door Hans)"
+   "t": "klopt (opslag 97 door Server (onderhoud))"
   },
   {
    "id": "weken",
    "groep": 1,
    "naam": "Aantal weken in de planning",
    "s": "ok",
-   "t": "46 weken, 2026-W48 t/m 2027-W52"
+   "t": "45 weken, 2026-W49 t/m 2027-W52"
   },
   {
    "id": "namen",
@@ -109,7 +114,7 @@
    "groep": 1,
    "naam": "Roosters ouder dan 14 dagen",
    "s": "ok",
-   "t": "geen weken ouder dan 14 dagen (de oudste is 2026-W48)"
+   "t": "geen weken ouder dan 14 dagen (de oudste is 2026-W49)"
   },
   {
    "id": "verplicht",
@@ -123,7 +128,7 @@
    "groep": 1,
    "naam": "Grootte van de planning",
    "s": "ok",
-   "t": "47 KB van maximaal 1000 KB"
+   "t": "51 KB van maximaal 1000 KB"
   },
   {
    "id": "groups",
@@ -165,14 +170,14 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; niets te doen"
+   "t": "de server draait; deze ronde: 4 acties"
   },
   {
    "id": "backups",
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "20 backups, de nieuwste van 2026-12-10 13:35"
+   "t": "22 backups, de nieuwste van 2026-12-14 04:46"
   },
   {
    "id": "backup_actueel",
@@ -224,10 +229,10 @@
    "t": "2 regels, allemaal leesbaar"
   }
  ],
- "weken": 46,
+ "weken": 45,
  "team": 10,
- "state_sha": "dc71e719654778ed85f77edbcbf19e3b75cb4f9c",
- "stempel_n": 96,
+ "state_sha": "82e8987a753e2e3d0951c6a78b360b709cc5b3ff",
+ "stempel_n": 97,
  "stempel_bev": 0,
  "audit_commit": "0804e2221c3f20f885d0aec519c8f59c7b5cb680"
 }
