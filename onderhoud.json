@@ -1,8 +1,10 @@
 {
  "v": 1,
- "t": "2026-12-14T18:58:05.000Z",
+ "t": "2026-12-14T23:30:45.000Z",
  "droog": false,
- "acties": [],
+ "acties": [
+  "3 backups ouder dan 14 dagen verwijderd (2026-11-30 t/m 2026-11-30)"
+ ],
  "problemen": [],
  "meldingen": [],
  "checks": [
@@ -32,7 +34,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 639 ms (langzaamst 3042 ms, 30 verzoeken); schrijven gemiddeld 3219 ms (langzaamst 3219 ms, 1 verzoek)"
+   "t": "lezen gemiddeld 333 ms (langzaamst 946 ms, 27 verzoeken); schrijven gemiddeld 1223 ms (langzaamst 1252 ms, 3 verzoeken)"
   },
   {
    "id": "token",
@@ -165,14 +167,14 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; niets te doen"
+   "t": "de server draait; deze ronde: 1 actie"
   },
   {
    "id": "backups",
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "24 backups, de nieuwste van 2026-12-14 19:57"
+   "t": "21 backups, de nieuwste van 2026-12-14 19:57"
   },
   {
    "id": "backup_actueel",
