@@ -1,6 +1,6 @@
 {
  "v": 1,
- "t": "2026-12-16T12:50:16.000Z",
+ "t": "2026-12-16T18:55:33.000Z",
  "droog": false,
  "acties": [],
  "problemen": [],
@@ -17,8 +17,8 @@
    "id": "uitrol",
    "groep": 0,
    "naam": "Uitrol van de pagina (GitHub Pages)",
-   "s": "ok",
-   "t": "de site toont dezelfde versie als main (versie 2 dec 2026 · 173)"
+   "s": "info",
+   "t": "de site is vanaf de server niet te bereiken of toont geen versie"
   },
   {
    "id": "testbranch",
@@ -32,7 +32,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 334 ms (langzaamst 732 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 228 ms (langzaamst 1001 ms, 27 verzoeken); schrijven: geen verzoeken"
   },
   {
    "id": "token",
