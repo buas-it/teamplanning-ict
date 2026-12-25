@@ -1,8 +1,11 @@
 {
  "v": 1,
- "t": "2026-12-24T21:32:54.000Z",
+ "t": "2026-12-25T01:49:55.000Z",
  "droog": false,
- "acties": [],
+ "acties": [
+  "2 backups ouder dan 14 dagen verwijderd (2026-12-10 t/m 2026-12-10)",
+  "1 dagbestand van het logboek ouder dan 14 dagen verwijderd (2026-12-10)"
+ ],
  "problemen": [],
  "meldingen": [],
  "checks": [
@@ -32,7 +35,7 @@
    "groep": 0,
    "naam": "Reactietijd van GitHub (server)",
    "s": "ok",
-   "t": "lezen gemiddeld 180 ms (langzaamst 737 ms, 27 verzoeken); schrijven: geen verzoeken"
+   "t": "lezen gemiddeld 181 ms (langzaamst 721 ms, 27 verzoeken); schrijven gemiddeld 1003 ms (langzaamst 1149 ms, 3 verzoeken)"
   },
   {
    "id": "token",
@@ -165,14 +168,14 @@
    "groep": 3,
    "naam": "Serveronderhoud (taak op GitHub)",
    "s": "ok",
-   "t": "de server draait; niets te doen"
+   "t": "de server draait; deze ronde: 2 acties"
   },
   {
    "id": "backups",
    "groep": 3,
    "naam": "Backups aanwezig",
    "s": "ok",
-   "t": "11 backups, de nieuwste van 2026-12-21 02:34"
+   "t": "9 backups, de nieuwste van 2026-12-21 02:34"
   },
   {
    "id": "backup_actueel",
@@ -221,7 +224,7 @@
    "groep": 3,
    "naam": "Logboek van vandaag is leesbaar",
    "s": "ok",
-   "t": "4 regels, allemaal leesbaar"
+   "t": "nog geen regels vandaag"
   }
  ],
  "weken": 44,
